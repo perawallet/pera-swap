@@ -10,7 +10,7 @@ Algorand swap utilities and Pera Swap widget integration. Use it to:
 
 Ships ESM + CommonJS with TypeScript types. Uses the native `fetch` API.
 
-## Installation
+## Install
 
 ```bash
 npm install @perawallet/swap algosdk
@@ -19,7 +19,9 @@ npm install @perawallet/swap algosdk
 `algosdk` (v3) is a peer dependency, so the `Transaction` objects you receive
 come from the same `algosdk` your wallet uses.
 
-## Embedding the widget
+## Usage
+
+### Embedding the widget
 
 ```ts
 import { WidgetController } from '@perawallet/swap'
@@ -34,7 +36,7 @@ document.body.appendChild(iframe)
 const url = WidgetController.generateWidgetUrl({ theme: 'light' })
 ```
 
-### Widget options
+#### Widget options
 
 | Option            | Description                                            | Values                     | Default           |
 | ----------------- | ------------------------------------------------------ | -------------------------- | ----------------- |
@@ -50,7 +52,7 @@ const url = WidgetController.generateWidgetUrl({ theme: 'light' })
 `createWidgetIframe(config, options)` also takes `width`, `height`, `className`,
 `id` and `title` for the iframe element.
 
-### Signing in the host page (parent signer)
+#### Signing in the host page (parent signer)
 
 With `useParentSigner: true` the widget doesn't connect a wallet itself; it asks
 the host page to sign. `WidgetController` handles that messaging for you:
@@ -98,7 +100,7 @@ Pera Swap widget origin, `https://swap-widget.perawallet.app`. A signing
 request from an origin that isn't allowed is ignored, with a one-time
 `console.warn`.
 
-### Other widgets
+#### Other widgets
 
 To load another widget, such as the staging one, pass its URL as `widgetUrl`
 and its origin in `allowedOrigins` (`https:` origins with no path; `http:`
@@ -130,7 +132,7 @@ const controller = new WidgetController({
 })
 ```
 
-### Messaging the widget
+#### Messaging the widget
 
 `WidgetController.sendMessageToWidget` posts a message to the widget. Use it to
 switch the theme without reloading the iframe:
@@ -143,7 +145,7 @@ WidgetController.sendMessageToWidget({
 })
 ```
 
-## Using the Swap API
+### Using the Swap API
 
 ```ts
 import { PeraSwap, PeraSwapApiError } from '@perawallet/swap'
@@ -193,7 +195,7 @@ Assets in quotes (`asset_in`, `asset_out`) and from `getAvailableAssets` have
 no `is_verified` or `type`; use `verification_tier`, which every endpoint
 sends. `logo` is `null` for assets without a logo.
 
-### Methods
+#### Methods
 
 Every request method accepts an optional `AbortSignal` as its last argument.
 
@@ -218,7 +220,7 @@ either. Use `getAlgoPrice()` for its USD price.
 is added and the output stays in the swapping account. Passing it logs a
 one-time `console.warn`.
 
-### Constructor
+#### Constructor
 
 ```ts
 new PeraSwap({ network?, referrerUrl?, fetch? })
@@ -228,7 +230,7 @@ new PeraSwap(network?, referrerUrl?) // positional form, still supported
 Pass `fetch` to use a custom implementation (SSR, tests, retries). The two
 forms can't be mixed: a `referrerUrl` after an options object throws.
 
-### Errors
+#### Errors
 
 Non-2xx responses throw a `PeraSwapApiError` with `status`, `url` and the parsed
 response `body`. Its `message` is the JSON-encoded body, as in earlier versions.
@@ -243,7 +245,7 @@ try {
 }
 ```
 
-## Examples
+### Examples
 
 [`examples/react`](examples/react) shows four integrations: widget URL, direct
 iframe, custom UI on the Swap API and parent signer. Live at
@@ -264,6 +266,14 @@ pnpm install
 pnpm run setup   # git hooks
 pnpm check       # format, lint, typecheck, test, build
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+Please report vulnerabilities privately, never in a public issue. See the [security policy](https://github.com/perawallet/.github/blob/main/SECURITY.md).
 
 ## License
 
