@@ -2,7 +2,7 @@
 
 ## Getting started
 
-Prerequisites: Node 22 (see `.tool-versions`) and pnpm via Corepack.
+Prerequisites: Node 26 (see `.tool-versions`) and pnpm via Corepack.
 
 ```sh
 corepack enable
