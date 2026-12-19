@@ -12,18 +12,18 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@perawallet/connect": "1.9.0",
+    "@perawallet/connect": "1.10.2",
     "@perawallet/swap": "workspace:*",
     "algosdk": "3.9.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.1.2",
+    "@vitejs/plugin-react": "6.3.1",
     "gh-pages": "6.3.0",
     "typescript": "7.0.2",
-    "vite": "8.3.5"
+    "vite": "8.4.2"
   }
 }
