@@ -2,10 +2,10 @@
 
 ## Getting started
 
-Prerequisites: Node 22 (see `.tool-versions`) and pnpm via Corepack.
+Prerequisites: Node 26 (see `.tool-versions`) and pnpm. Node 26 no longer ships Corepack.
 
 ```sh
-corepack enable
+npm install -g pnpm   # switches itself to the version in package.json
 pnpm install
 pnpm run setup    # installs the commit-msg and pre-push Git hooks
 ```
