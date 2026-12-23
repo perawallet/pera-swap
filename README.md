@@ -261,7 +261,7 @@ pnpm example:dev
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
 ```bash
-corepack enable
+npm install -g pnpm   # switches itself to the version in package.json
 pnpm install
 pnpm run setup   # git hooks
 pnpm check       # format, lint, typecheck, test, build
