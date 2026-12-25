@@ -162,9 +162,19 @@ jobs:
       (needs.publish.result == 'skipped' && github.run_attempt > 1))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    permissions:
-      contents: write # create the GitHub release + tag
+    environment: release
+    # GITHUB_TOKEN can't create v* tags: the organization's `release-tags`
+    # ruleset limits them to its bypass list, which holds the release app.
+    permissions: {}
     steps:
+      - name: Mint release app token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Download release notes
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -173,7 +183,7 @@ jobs:
       # The CHANGELOG section comes first; --generate-notes appends the PR list.
       - name: Create GitHub release
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           VERSION: ${{ needs.build.outputs.version }}
           PRERELEASE: ${{ needs.build.outputs.prerelease }}
         run: |
