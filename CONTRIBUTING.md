@@ -71,6 +71,16 @@ Every push to `main` runs `.github/workflows/release.yml`. It publishes to npm
 the `version` in `package.json` isn't published yet. To release, bump the
 version in your PR and add an entry to `CHANGELOG.md`.
 
+The GitHub release and its `v*` tag are created with the token of the
+`pera-release` GitHub App, because an organization ruleset restricts who can
+create `v*` tags. The app must be installed on this repository. Its variable
+`RELEASE_APP_CLIENT_ID` and secret `RELEASE_APP_PRIVATE_KEY` live in the
+`release` environment, which must stay limited to `main`: a workflow on any
+branch can read a repository secret.
+
+If the GitHub release step fails after the npm publish, fix the cause and
+re-run the failed job. A new run skips it, because the version is already on npm.
+
 ## Project layout
 
 ```
